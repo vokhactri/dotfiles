@@ -1,6 +1,6 @@
 # dotfiles
 
-My config files, managed with [chezmoi](https://www.chezmoi.io). They cover Zsh, Git, Starship, Micro, Fastfetch, mpv, npm and Ghostty.
+My config files, managed with [chezmoi](https://www.chezmoi.io). They cover Zsh, Git, Starship, Micro, Fastfetch, mpv, npm, Ghostty and Helium.
 
 The repo root is chezmoi's source directory. chezmoi skips `.git` and `.gitignore` because their names start with a dot, and `.chezmoiignore` keeps this README out of `$HOME`.
 
@@ -11,7 +11,7 @@ The repo root is chezmoi's source directory. chezmoi skips `.git` and `.gitignor
 - `desktop` for macOS and for Linux machines with a graphical session installed
 - `headless` for everything else
 
-A headless machine skips Ghostty, mpv, the Fastfetch config and the Brewfile. The rules live in `.chezmoiignore`.
+A headless machine skips Ghostty, mpv, the Fastfetch config and the Brewfile. Helium's flags file, which turns on VA-API video decode and encode, only goes on Linux desktops. The rules live in `.chezmoiignore`.
 
 Detection is in `.chezmoi.toml.tmpl`. If it guesses wrong, change `profile` in `~/.config/chezmoi/chezmoi.toml` and run `chezmoi apply`. Later runs of `chezmoi init` keep the value you set.
 

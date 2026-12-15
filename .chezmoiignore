@@ -6,3 +6,8 @@ README.md
 .config/ghostty
 .config/mpv
 {{ end }}
+
+{{ if or (ne .chezmoi.os "linux") (eq .profile "headless") }}
+# Helium reads this file only on Linux.
+.config/helium-browser-flags.conf
+{{ end }}
