@@ -1,0 +1,8 @@
+README.md
+
+{{ if eq .profile "headless" }}
+.Brewfile
+.config/fastfetch
+.config/ghostty
+.config/mpv
+{{ end }}

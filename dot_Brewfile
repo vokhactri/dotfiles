@@ -1,0 +1,3 @@
+# Installed on desktops by
+# .chezmoiscripts/run_onchange_after_brew-bundle.sh.tmpl.
+cask "t3-code"

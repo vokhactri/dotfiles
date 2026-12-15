@@ -1,0 +1,21 @@
+{{- /*
+  chezmoi reruns this script whenever its rendered text changes, and the
+  hash below changes with every edit to dot_Brewfile.
+
+  On Linux, brew lives under /home/linuxbrew, which is not on the PATH of
+  the systemd user service that runs chezmoi, so check the known prefixes
+  too. When brew is missing the script renders empty and chezmoi skips it,
+  so it runs on a later apply once brew is set up.
+*/ -}}
+{{- $brew := lookPath "brew" -}}
+{{- range list "/opt/homebrew/bin/brew" "/home/linuxbrew/.linuxbrew/bin/brew" -}}
+{{-   if and (not $brew) (stat .) -}}
+{{-     $brew = . -}}
+{{-   end -}}
+{{- end -}}
+{{- if and (ne .profile "headless") $brew -}}
+#!/bin/sh
+# Brewfile hash: {{ include "dot_Brewfile" | sha256sum }}
+set -eu
+{{ $brew | quote }} bundle --no-upgrade --file={{ joinPath .chezmoi.homeDir ".Brewfile" | quote }}
+{{ end -}}

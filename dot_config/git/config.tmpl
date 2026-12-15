@@ -1,0 +1,37 @@
+[init]
+	defaultBranch = main
+
+[user]
+	name = Tri Vo Khac
+	email = git@trivk.dev
+
+[core]
+	compression = 9
+	whitespace = error
+	preloadindex = true
+
+[advice]
+	addEmptyPathspec = false
+	pushNonFastForward = false
+	statusHints = false
+
+[push]
+	autoSetupRemote = true
+
+[url "git@github.com:"]
+	insteadOf = "gh:"
+{{- /*
+  The gh credential helper goes in only where gh is installed. chezmoi
+  looks it up on each apply, so if gh shows up later, the next
+  `chezmoi apply` or `chezmoi update` adds the helper.
+*/ -}}
+{{- $gh := lookPath "gh" -}}
+{{- if $gh }}
+
+[credential "https://github.com"]
+	helper =
+	helper = !{{ $gh }} auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+	helper = !{{ $gh }} auth git-credential
+{{- end }}

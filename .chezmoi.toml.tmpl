@@ -1,0 +1,20 @@
+{{- /*
+  profile picks which files a machine gets:
+    desktop   macOS, or Linux with a graphical session installed (any
+              .desktop file in wayland-sessions or xsessions)
+    headless  everything else
+  chezmoi runs this file on `chezmoi init`. To force a profile, edit it in
+  ~/.config/chezmoi/chezmoi.toml. The next `chezmoi init` keeps that value
+  instead of detecting again.
+*/ -}}
+{{- $profile := "headless" -}}
+{{- if or (eq .chezmoi.os "darwin")
+          (glob "/usr/share/wayland-sessions/*.desktop")
+          (glob "/usr/share/xsessions/*.desktop") -}}
+{{-   $profile = "desktop" -}}
+{{- end -}}
+{{- if hasKey . "profile" -}}
+{{-   $profile = .profile -}}
+{{- end -}}
+[data]
+    profile = {{ $profile | quote }}
