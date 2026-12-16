@@ -11,7 +11,8 @@ typeset -U path PATH
 path=("$XDG_BIN_HOME" "$HOME/.local/bin" "${path[@]}")
 
 # Bash-like globs and word splitting for Claude Code's `zsh -c` commands.
-if [[ -n "$CLAUDECODE" && -n "$ZSH_EXECUTION_STRING" ]]; then
+# Skip interactive shells: .zshrc and Zinit expect default Zsh splitting.
+if [[ -n "$CLAUDECODE" && -n "$ZSH_EXECUTION_STRING" && ! -o interactive ]]; then
     setopt SH_WORD_SPLIT NO_NOMATCH
 fi
 
