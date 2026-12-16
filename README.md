@@ -89,4 +89,4 @@ chezmoi cd                          # open a shell in the repo
 
 `~/.config/git/config` comes from a template, so `chezmoi re-add` skips it. Edit `dot_config/git/config.tmpl` instead. The `gh` credential helper only appears on machines that have `gh`.
 
-Machine-specific files stay out of the repo. `~/.config/zshenv.local` and `~/.config/zsh/config/secrets.zsh` load if they exist, and chezmoi leaves them alone.
+Machine-specific files stay out of the repo. `~/.config/zshenv.local`, `~/.config/zsh/config/secrets.zsh` and `~/.config/git/config.local` load if they exist, and chezmoi leaves them alone. Put credential helpers for private Git hosts in `config.local`. Avoid `~/.gitconfig`: once it exists, `git config --global` stops reading `~/.config/git/config`.
