@@ -16,4 +16,4 @@ if [[ -n "$CLAUDECODE" && -n "$ZSH_EXECUTION_STRING" ]]; then
 fi
 
 # Per-machine settings that stay out of the repo, like extra PATH entries.
-[[ -r "$XDG_CONFIG_HOME/zshenv.local" ]] && . "$XDG_CONFIG_HOME/zshenv.local"
+[[ -r "$ZDOTDIR/zshenv.local" ]] && . "$ZDOTDIR/zshenv.local"
