@@ -20,6 +20,11 @@
 
 [url "git@github.com:"]
 	insteadOf = "gh:"
+
+# Machine-specific settings that stay out of the repo, like credential
+# helpers for private hosts. Git skips the include if the file is missing.
+[include]
+	path = config.local
 {{- /*
   The gh credential helper goes in only where gh is installed. chezmoi
   looks it up on each apply, so if gh shows up later, the next
