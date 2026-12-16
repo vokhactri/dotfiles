@@ -32,25 +32,13 @@ if [[ -n "$brew_prefix" ]]; then
             fi
         done
     fi
-fi
 
-local bin_paths=(
-    "$XDG_BIN_HOME"
-    "${brew_prefix:+$brew_prefix/opt/gnu-getopt/bin}"
-)
-for bin_path in "${bin_paths[@]}"; do
-    if [[ -d "$bin_path" ]]; then
-        case ":$PATH:" in
-            *":$bin_path:"*) ;;
-            *) path=("$bin_path" $path) ;;
-        esac
+    if [[ -d "$brew_prefix/opt/gnu-getopt/bin" ]]; then
+        path=("$brew_prefix/opt/gnu-getopt/bin" "${path[@]}")
     fi
-done
+fi
 
 # Kiri on macOS ships the `docker` and `kiri` commands in this folder.
 if [[ -d "$HOME/.kiri/bin" ]]; then
-    case ":$PATH:" in
-        *":$HOME/.kiri/bin:"*) ;;
-        *) path+=("$HOME/.kiri/bin") ;;
-    esac
+    path+=("$HOME/.kiri/bin")
 fi
