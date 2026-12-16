@@ -1,3 +1,4 @@
 font-family = "JetBrainsMono Nerd Font"
 theme = "SpaceGray Eighties"
 cursor-style = bar
+shell-integration-features = ssh-env,ssh-terminfo
