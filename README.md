@@ -1,6 +1,6 @@
 # dotfiles
 
-My config files, managed with [chezmoi](https://www.chezmoi.io). They cover Zsh, Git, Starship, Micro, Fastfetch, mpv, npm, Ghostty and Helium.
+My config files, managed with [chezmoi](https://www.chezmoi.io). They cover Zsh, Git, Starship, Micro, Fastfetch, mpv, npm, Ghostty, Helium and Claude Code.
 
 The repo root is chezmoi's source directory. chezmoi skips `.git` and `.gitignore` because their names start with a dot, and `.chezmoiignore` keeps this README out of `$HOME`.
 
@@ -78,6 +78,10 @@ In T3 Code, choose **Use existing CLI**. You can update native installs in T3 Co
 | [Antigravity](https://antigravity.google/cli/install.sh) | `~/.local/bin/agy` | `agy update` |
 
 T3 Code recognizes the native OpenCode install by following the symlink at `~/.local/bin/opencode` to `~/.opencode/bin/opencode`.
+
+### Claude Code settings
+
+Claude Code writes `~/.claude/settings.json` itself, so [the template](dot_claude/modify_private_settings.json) only sets `attribution` to drop its byline from commits and PRs.
 
 ### Retries and reinstalls
 
