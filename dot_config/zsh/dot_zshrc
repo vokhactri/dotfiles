@@ -13,12 +13,9 @@ zinit wait lucid light-mode id-as depth'1' for \
     atload'_zsh_autosuggest_start' \
         zsh-users/zsh-autosuggestions
 
-# chezmoi installs the CLIs (see .chezmoiexternal.toml.tmpl). Their init
-# scripts and generated completions are cached here, so the shell doesn't
-# run every tool on startup. A cache file is rebuilt when its tool is newer.
+# Cache tool output instead of running each tool at startup. A file is
+# rebuilt when its tool is newer.
 _zsh_cache="$XDG_CACHE_HOME/zsh"
-
-# _zsh_cache_output <file> <command> [args...]
 _zsh_cache_output() {
     local out="$_zsh_cache/$1" bin="${commands[$2]}"
     shift
@@ -41,7 +38,6 @@ _zsh_cache_output zoxide.zsh zoxide init zsh && source "$_zsh_cache/zoxide.zsh"
 unfunction _zsh_cache_output
 unset _zsh_cache
 
-# Vite+ adds its PATH entries, a `vp env use` wrapper and completion.
 [[ -r "$XDG_CONFIG_HOME/vite-plus/env" ]] && source "$XDG_CONFIG_HOME/vite-plus/env"
 
 for script in $ZDOTDIR/config/*.zsh; do

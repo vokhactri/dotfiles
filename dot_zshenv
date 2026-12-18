@@ -6,8 +6,7 @@ export XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
 XDG_BIN_HOME="${XDG_BIN_HOME:-$HOME/.local/bin}"
 ZDOTDIR="$XDG_CONFIG_HOME/zsh"
 
-# Noninteractive Zsh reads .zshenv but skips .zshrc. The Vite+ folder holds
-# vp and its node, npm and pnpm shims.
+# Noninteractive Zsh reads .zshenv but skips .zshrc.
 typeset -U path PATH
 path=("$XDG_BIN_HOME" "$HOME/.local/bin" "$XDG_DATA_HOME/vite-plus/bin" "${path[@]}")
 
