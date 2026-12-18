@@ -17,6 +17,8 @@ Detection is in `.chezmoi.toml.tmpl`. If it guesses wrong, change `profile` in `
 
 ## Installation
 
+The repo needs chezmoi 2.70.0 or later. `.chezmoiversion` makes older versions stop with an error instead of applying the files wrong.
+
 ### macOS
 
 ```sh
@@ -75,6 +77,10 @@ On desktops, `.chezmoiscripts/run_onchange_after_brew-bundle.sh.tmpl` runs `brew
 
 If Homebrew isn't installed yet when chezmoi first runs, the script waits for a later apply.
 
+## Font
+
+Ghostty and Fastfetch use JetBrainsMono Nerd Font. On macOS, the Brewfile installs it. On Linux, install it with the system package manager. The Brewfile skips the font there, because Homebrew on Linux would install a second copy.
+
 ## Day to day
 
 chezmoi copies files into `$HOME`. It doesn't symlink them, so editing `~/.config/zsh/.zshrc` leaves the repo alone. Either edit through chezmoi or copy changes back:
@@ -89,4 +95,6 @@ chezmoi cd                          # open a shell in the repo
 
 `~/.config/git/config` comes from a template, so `chezmoi re-add` skips it. Edit `dot_config/git/config.tmpl` instead. The `gh` credential helper only appears on machines that have `gh`.
 
-Machine-specific files stay out of the repo. `~/.config/zsh/zshenv.local`, `~/.config/zsh/config/secrets.zsh` and `~/.config/git/config.local` load if they exist, and chezmoi leaves them alone. Put credential helpers for private Git hosts in `config.local`. Avoid `~/.gitconfig`: once it exists, `git config --global` stops reading `~/.config/git/config`.
+Machine-specific files stay out of the repo. `~/.config/zsh/zshenv.local` and `~/.config/git/config.local` load if they exist, and chezmoi leaves them alone. Put credential helpers for private Git hosts in `config.local`. Avoid `~/.gitconfig`: once it exists, `git config --global` stops reading `~/.config/git/config`.
+
+`.zshrc` loads every `*.zsh` file in `~/.config/zsh/config`, so chezmoi manages that folder as an exact directory: `chezmoi apply` deletes any file in it that isn't in the repo. Put machine-specific shell code in `zshenv.local` instead.
