@@ -8,7 +8,7 @@ ZDOTDIR="$XDG_CONFIG_HOME/zsh"
 
 # Noninteractive Zsh reads .zshenv but skips .zshrc.
 typeset -U path PATH
-path=("$XDG_BIN_HOME" "$HOME/.local/bin" "${path[@]}")
+path=("$XDG_BIN_HOME" "$HOME/.local/bin" "$XDG_DATA_HOME/vite-plus/bin" "${path[@]}")
 
 # Bash-like globs and word splitting for Claude Code's `zsh -c` commands.
 # Skip interactive shells: .zshrc and Zinit expect default Zsh splitting.

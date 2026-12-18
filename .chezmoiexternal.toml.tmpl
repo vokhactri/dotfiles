@@ -1,0 +1,39 @@
+{{- $os := .chezmoi.os -}}
+{{- $arch := .chezmoi.arch -}}
+{{- $cpu := get (dict "amd64" "x86_64" "arm64" "aarch64") $arch -}}
+{{- if and $cpu (has $os (list "darwin" "linux")) -}}
+{{- $rust := printf "%s-%s" $cpu (eq $os "darwin" | ternary "apple-darwin" "unknown-linux-musl") -}}
+{{- $micro := get (dict "darwin/arm64" "macos-arm64" "darwin/amd64" "osx" "linux/arm64" "linux-arm64" "linux/amd64" "linux64-static") (printf "%s/%s" $os $arch) -}}
+{{- $fastfetch := eq $os "darwin" | ternary "macos-universal" (printf "linux-%s" (eq $arch "amd64" | ternary "amd64" "aarch64")) -}}
+{{- $gh := eq $os "darwin" | ternary (printf "macOS_%s.zip" $arch) (printf "linux_%s.tar.gz" $arch) -}}
+{{- /* name, repo, asset, stripComponents, binary path, completion path */ -}}
+{{- $tools := list
+      (list "lsd" "lsd-rs/lsd" (printf "lsd-*-%s.tar.gz" $rust) 1 "lsd" "autocomplete/_lsd")
+      (list "bat" "sharkdp/bat" (printf "bat-*-%s.tar.gz" $rust) 1 "bat" "autocomplete/bat.zsh")
+      (list "zoxide" "ajeetdsouza/zoxide" (printf "zoxide-*-%s.tar.gz" $rust) 0 "zoxide" "completions/_zoxide")
+      (list "starship" "starship/starship" (printf "starship-%s.tar.gz" $rust) 0 "starship" "")
+      (list "micro" "micro-editor/micro" (printf "micro-*-%s.tar.gz" $micro) 1 "micro" "")
+      (list "fzf" "junegunn/fzf" (printf "fzf-*-%s_%s.tar.gz" $os $arch) 0 "fzf" "")
+      (list "fastfetch" "fastfetch-cli/fastfetch" (printf "fastfetch-%s.tar.gz" $fastfetch) 1 "usr/bin/fastfetch" "usr/share/zsh/site-functions/_fastfetch") -}}
+{{- if ne .profile "headless" -}}
+{{-   $tools = append $tools (list "gh" "cli/cli" (printf "gh_*_%s" $gh) 1 "bin/gh" "") -}}
+{{- end -}}
+{{- range $t := $tools }}
+{{- $url := gitHubLatestReleaseAssetURL (index $t 1) (index $t 2) }}
+[".local/bin/{{ index $t 0 }}"]
+    type = "archive-file"
+    url = {{ $url | quote }}
+    stripComponents = {{ index $t 3 }}
+    path = {{ index $t 4 | quote }}
+    executable = true
+    refreshPeriod = "168h"
+{{- with index $t 5 }}
+[".local/share/zsh/site-functions/_{{ index $t 0 }}"]
+    type = "archive-file"
+    url = {{ $url | quote }}
+    stripComponents = {{ index $t 3 }}
+    path = {{ . | quote }}
+    refreshPeriod = "168h"
+{{- end }}
+{{ end -}}
+{{- end -}}

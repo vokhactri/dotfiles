@@ -4,9 +4,6 @@ if ! source "$ZDOTDIR/zinit.zsh"; then
     return 1
 fi
 
-zinit light zdharma-continuum/zinit-annex-bin-gem-node
-zinit light zdharma-continuum/zinit-annex-binary-symlink
-
 zinit wait lucid light-mode id-as depth'1' for \
     wintermi/zsh-brew \
     hlissner/zsh-autopair \
@@ -16,59 +13,32 @@ zinit wait lucid light-mode id-as depth'1' for \
     atload'_zsh_autosuggest_start' \
         zsh-users/zsh-autosuggestions
 
-zinit id-as from'gh-r' lbin'!' completions for \
-    lsd-rs/lsd \
-    micro-editor/micro \
-    mv'**/bat.zsh -> _bat' \
-        @sharkdp/bat
+# Cache tool output instead of running each tool at startup. A file is
+# rebuilt when its tool is newer.
+_zsh_cache="$XDG_CACHE_HOME/zsh"
+_zsh_cache_output() {
+    local out="$_zsh_cache/$1" bin="${commands[$2]}"
+    shift
+    [[ -n "$bin" ]] || return 1
+    [[ -s "$out" && ! "$bin" -nt "$out" ]] && return 0
+    mkdir -p "${out:h}" &&
+        "$@" >| "$out.tmp" 2>/dev/null &&
+        mv -f "$out.tmp" "$out" && return 0
+    rm -f "$out.tmp"
+    return 1
+}
 
-zinit for \
-    id-as \
-    as'completion' \
-    from'gh-r' \
-    mv'**/_fastfetch -> _fastfetch' \
-    atpull'%atclone' \
-    lbin'!**bin/fastfetch -> fastfetch' \
-    @fastfetch-cli/fastfetch
+_zsh_cache_output completions/_starship starship completions zsh
+_zsh_cache_output completions/_gh gh completion -s zsh
+fpath=("$_zsh_cache/completions" "$XDG_DATA_HOME/zsh/site-functions" "${fpath[@]}")
 
-zinit for \
-    id-as \
-    from'gh-r' \
-    atclone'./zoxide init zsh > init.zsh' \
-    atpull'%atclone' \
-    lbin'!' \
-    @ajeetdsouza/zoxide
+_zsh_cache_output starship.zsh starship init zsh && source "$_zsh_cache/starship.zsh"
+_zsh_cache_output fzf.zsh fzf --zsh && source "$_zsh_cache/fzf.zsh"
+_zsh_cache_output zoxide.zsh zoxide init zsh && source "$_zsh_cache/zoxide.zsh"
+unfunction _zsh_cache_output
+unset _zsh_cache
 
-zinit for \
-    id-as \
-    from'gh-r' \
-    atclone'
-        VP_SELF_SETUP_NO_MODIFY_PATH=1 ./vp env setup --refresh > /dev/null; \
-        ./vp env on > /dev/null; \
-        VP_COMPLETE=zsh "$XDG_DATA_HOME/vite-plus/bin/vp" > init.zsh;
-    ' \
-    atpull'%atclone' \
-    atload'source "$XDG_CONFIG_HOME/vite-plus/env"' \
-    @voidzero-dev/vite-plus
-
-zinit for \
-    id-as \
-    from'gh-r' \
-    atclone'
-        ./starship init zsh > init.zsh; \
-        ./starship completions zsh > _starship;
-    ' \
-    atpull'%atclone' \
-    sbin'starship' \
-    @starship/starship
-
-zinit for \
-    id-as \
-    from'gh-r' \
-    atclone'./fzf --zsh > init.zsh' \
-    atpull'%atclone' \
-    lbin'!fzf' \
-    @junegunn/fzf
+[[ -r "$XDG_CONFIG_HOME/vite-plus/env" ]] && source "$XDG_CONFIG_HOME/vite-plus/env"
 
 for script in $ZDOTDIR/config/*.zsh; do
     source "$script"
