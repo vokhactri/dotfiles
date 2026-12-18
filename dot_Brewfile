@@ -2,3 +2,5 @@
 # .chezmoiscripts/run_onchange_after_brew-bundle.sh.tmpl.
 brew "gh"
 cask "t3-code"
+# Linux gets this font from the system package manager.
+cask "font-jetbrains-mono-nerd-font" if OS.mac?
