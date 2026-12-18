@@ -11,7 +11,7 @@ The repo root is chezmoi's source directory. chezmoi skips `.git` and `.gitignor
 - `desktop` for macOS and for Linux machines with a graphical session installed
 - `headless` for everything else
 
-A headless machine skips Ghostty, mpv and the Fastfetch config. Helium's flags file, which turns on VA-API video decode and encode, only goes on Linux desktops. The rules live in `.chezmoiignore`.
+A headless machine skips Ghostty, mpv, the Fastfetch config, gh and the agent CLIs. Helium's flags file, which turns on VA-API video decode and encode, only goes on Linux desktops. The rules live in `.chezmoiignore`.
 
 Detection is in `.chezmoi.toml.tmpl`. If it guesses wrong, change `profile` in `~/.config/chezmoi/chezmoi.toml` and run `chezmoi apply`. Later runs of `chezmoi init` keep the value you set.
 
@@ -47,7 +47,7 @@ For a throwaway box, `--one-shot` in place of `--apply` writes the files and the
 
 ## Command line tools
 
-`.chezmoiexternal.toml.tmpl` downloads lsd, micro, bat, fastfetch, zoxide, starship, fzf and gh from their GitHub releases into `~/.local/bin` on macOS and Linux (amd64 and arm64). Their Zsh completions go in `~/.local/share/zsh/site-functions`. chezmoi installs them during `chezmoi apply`, so noninteractive shells like `zsh -c` have them on a fresh machine. Linux gets musl or static builds where a project ships them. The Linux build of Fastfetch needs glibc 2.34 or later.
+`.chezmoiexternal.toml.tmpl` downloads lsd, micro, bat, fastfetch, zoxide, starship, fzf and, on desktops, gh from their GitHub releases into `~/.local/bin` on macOS and Linux (amd64 and arm64). Their Zsh completions go in `~/.local/share/zsh/site-functions`. chezmoi installs them during `chezmoi apply`, so noninteractive shells like `zsh -c` have them on a fresh machine. Linux gets musl or static builds where a project ships them. The Linux build of Fastfetch needs glibc 2.34 or later.
 
 Each apply looks up the latest release of each tool with the GitHub API. chezmoi caches the answers for 24 hours and downloads a newer release at most once a week. GitHub allows 60 unauthenticated API calls an hour, and an uncached apply uses 8. Set `CHEZMOI_GITHUB_ACCESS_TOKEN` to raise the limit. To update the tools now, clear the cache and download them again:
 
@@ -60,7 +60,7 @@ chezmoi apply --refresh-externals
 
 ## Agent CLIs
 
-Both profiles use [install-agents](.chezmoiscripts/run_onchange_after_install-agents.sh) on macOS and Linux. On the first apply, the script checks `PATH` and Homebrew's `bin` directory for each CLI. It runs the official installers for missing CLIs without sudo. Sign in when you first use each CLI.
+Desktops use [install-agents](.chezmoiscripts/run_onchange_after_install-agents.sh) on macOS and Linux. On the first apply, the script checks `PATH` and Homebrew's `bin` directory for each CLI. It runs the official installers for missing CLIs without sudo. Sign in when you first use each CLI.
 
 The installers need HTTPS access, curl, Bash, tar and gzip. They check downloads with `shasum` on macOS or `sha256sum` and `sha512sum` on Linux.
 
@@ -119,7 +119,7 @@ chezmoi update                      # git pull, then apply
 chezmoi cd                          # open a shell in the repo
 ```
 
-`~/.config/git/config` comes from a template, so `chezmoi re-add` skips it. Edit `dot_config/git/config.tmpl` instead. Git uses `~/.local/bin/gh` as the credential helper for GitHub. The template adds it even on the first apply, before chezmoi has downloaded gh. On other platforms, the helper only appears on machines that have `gh`.
+`~/.config/git/config` comes from a template, so `chezmoi re-add` skips it. Edit `dot_config/git/config.tmpl` instead. On desktops, Git uses `~/.local/bin/gh` as the credential helper for GitHub. The template adds it even on the first apply, before chezmoi has downloaded gh. Elsewhere, the helper only appears on machines that have `gh`.
 
 Machine-specific files stay out of the repo. `~/.config/zsh/zshenv.local` and `~/.config/git/config.local` load if they exist, and chezmoi leaves them alone. Put credential helpers for private Git hosts in `config.local`. Avoid `~/.gitconfig`: once it exists, `git config --global` stops reading `~/.config/git/config`.
 

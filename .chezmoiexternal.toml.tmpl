@@ -14,8 +14,10 @@
       (list "starship" "starship/starship" (printf "starship-%s.tar.gz" $rust) 0 "starship" "")
       (list "micro" "micro-editor/micro" (printf "micro-*-%s.tar.gz" $micro) 1 "micro" "")
       (list "fzf" "junegunn/fzf" (printf "fzf-*-%s_%s.tar.gz" $os $arch) 0 "fzf" "")
-      (list "fastfetch" "fastfetch-cli/fastfetch" (printf "fastfetch-%s.tar.gz" $fastfetch) 1 "usr/bin/fastfetch" "usr/share/zsh/site-functions/_fastfetch")
-      (list "gh" "cli/cli" (printf "gh_*_%s" $gh) 1 "bin/gh" "") -}}
+      (list "fastfetch" "fastfetch-cli/fastfetch" (printf "fastfetch-%s.tar.gz" $fastfetch) 1 "usr/bin/fastfetch" "usr/share/zsh/site-functions/_fastfetch") -}}
+{{- if ne .profile "headless" -}}
+{{-   $tools = append $tools (list "gh" "cli/cli" (printf "gh_*_%s" $gh) 1 "bin/gh" "") -}}
+{{- end -}}
 {{- range $t := $tools }}
 {{- $url := gitHubLatestReleaseAssetURL (index $t 1) (index $t 2) }}
 [".local/bin/{{ index $t 0 }}"]
