@@ -1,0 +1,19 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /* Claude Code writes this file too, so set only attribution. */ -}}
+{{- $attribution := dict "commit" "" "pr" "" "sessionUrl" false -}}
+{{- $settings := dict -}}
+{{- if trim .chezmoi.stdin -}}
+{{-   $settings = fromJson .chezmoi.stdin -}}
+{{- end -}}
+{{- $changed := false -}}
+{{- range $key, $value := $attribution -}}
+{{-   if not (deepEqual (dig "attribution" $key nil $settings) $value) -}}
+{{-     $settings = setValueAtPath (list "attribution" $key) $value $settings -}}
+{{-     $changed = true -}}
+{{-   end -}}
+{{- end -}}
+{{- if $changed -}}
+{{    toPrettyJson "  " $settings }}
+{{- else -}}
+{{-   .chezmoi.stdin -}}
+{{- end -}}
