@@ -1,7 +1,10 @@
 README.md
 
-{{ if eq .profile "headless" }}
+{{ if or (ne .chezmoi.os "darwin") (eq .profile "headless") }}
 .Brewfile
+{{ end }}
+
+{{ if eq .profile "headless" }}
 .config/fastfetch
 .config/ghostty
 .config/mpv

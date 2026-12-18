@@ -2,20 +2,22 @@
   chezmoi reruns this script whenever its rendered text changes, and the
   hash below changes with every edit to dot_Brewfile.
 
-  On Linux, brew lives under /home/linuxbrew, which is not on the PATH of
-  the systemd user service that runs chezmoi, so check the known prefixes
-  too. When brew is missing the script renders empty and chezmoi skips it,
-  so it runs on a later apply once brew is set up.
+  The Brewfile is for macOS only. Check the standard prefixes too, because
+  brew may not be on the PATH that chezmoi runs with. When brew is missing
+  the script renders empty and chezmoi skips it, so it runs on a later
+  apply once brew is set up.
 */ -}}
-{{- $brew := lookPath "brew" -}}
-{{- range list "/opt/homebrew/bin/brew" "/home/linuxbrew/.linuxbrew/bin/brew" -}}
-{{-   if and (not $brew) (stat .) -}}
-{{-     $brew = . -}}
+{{- if and (eq .chezmoi.os "darwin") (ne .profile "headless") -}}
+{{-   $brew := lookPath "brew" -}}
+{{-   range list "/opt/homebrew/bin/brew" "/usr/local/bin/brew" -}}
+{{-     if and (not $brew) (stat .) -}}
+{{-       $brew = . -}}
+{{-     end -}}
 {{-   end -}}
-{{- end -}}
-{{- if and (ne .profile "headless") $brew -}}
+{{-   if $brew -}}
 #!/bin/sh
 # Brewfile hash: {{ include "dot_Brewfile" | sha256sum }}
 set -eu
 {{ $brew | quote }} bundle --no-upgrade --file={{ joinPath .chezmoi.homeDir ".Brewfile" | quote }}
-{{ end -}}
+{{   end -}}
+{{- end -}}

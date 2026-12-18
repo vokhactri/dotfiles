@@ -6,6 +6,9 @@
   chezmoi runs this file on `chezmoi init`. To force a profile, edit it in
   ~/.config/chezmoi/chezmoi.toml. The next `chezmoi init` keeps that value
   instead of detecting again.
+
+  gitHub.refreshPeriod caches the GitHub API lookups that
+  .chezmoiexternal.toml.tmpl makes on every apply, diff and status.
 */ -}}
 {{- $profile := "headless" -}}
 {{- if or (eq .chezmoi.os "darwin")
@@ -18,3 +21,5 @@
 {{- end -}}
 [data]
     profile = {{ $profile | quote }}
+[gitHub]
+    refreshPeriod = "24h"
