@@ -1,115 +1,37 @@
-{{- /*
-  Command line tools from GitHub release archives. chezmoi puts the binaries
-  in ~/.local/bin and the Zsh completions in ~/.local/share/zsh/site-functions
-  during `chezmoi apply`, so they work in noninteractive shells right away.
-
-  Each repo costs one GitHub API call to find its latest release. chezmoi
-  caches the answer for gitHub.refreshPeriod (see .chezmoi.toml.tmpl) and
-  downloads a release again after refreshPeriod below. Unauthenticated
-  clients get 60 calls an hour. Set CHEZMOI_GITHUB_ACCESS_TOKEN for more.
-
-  On Linux, use musl or static builds where a project ships them.
-*/ -}}
 {{- $os := .chezmoi.os -}}
-{{- $arch := get (dict "amd64" "x86_64" "arm64" "aarch64") .chezmoi.arch -}}
-{{- if and $arch (has $os (list "darwin" "linux")) -}}
-{{- $triple := printf "%s-%s" $arch (eq $os "darwin" | ternary "apple-darwin" "unknown-linux-musl") -}}
-{{- $completions := ".local/share/zsh/site-functions" -}}
-{{- $refresh := "168h" -}}
-
-{{- $url := gitHubLatestReleaseAssetURL "lsd-rs/lsd" (printf "lsd-*-%s.tar.gz" $triple) }}
-[".local/bin/lsd"]
+{{- $arch := .chezmoi.arch -}}
+{{- $cpu := get (dict "amd64" "x86_64" "arm64" "aarch64") $arch -}}
+{{- if and $cpu (has $os (list "darwin" "linux")) -}}
+{{- $rust := printf "%s-%s" $cpu (eq $os "darwin" | ternary "apple-darwin" "unknown-linux-musl") -}}
+{{- $micro := get (dict "darwin/arm64" "macos-arm64" "darwin/amd64" "osx" "linux/arm64" "linux-arm64" "linux/amd64" "linux64-static") (printf "%s/%s" $os $arch) -}}
+{{- $fastfetch := eq $os "darwin" | ternary "macos-universal" (printf "linux-%s" (eq $arch "amd64" | ternary "amd64" "aarch64")) -}}
+{{- $gh := eq $os "darwin" | ternary (printf "macOS_%s.zip" $arch) (printf "linux_%s.tar.gz" $arch) -}}
+{{- /* name, repo, asset, stripComponents, binary path, completion path */ -}}
+{{- $tools := list
+      (list "lsd" "lsd-rs/lsd" (printf "lsd-*-%s.tar.gz" $rust) 1 "lsd" "autocomplete/_lsd")
+      (list "bat" "sharkdp/bat" (printf "bat-*-%s.tar.gz" $rust) 1 "bat" "autocomplete/bat.zsh")
+      (list "zoxide" "ajeetdsouza/zoxide" (printf "zoxide-*-%s.tar.gz" $rust) 0 "zoxide" "completions/_zoxide")
+      (list "starship" "starship/starship" (printf "starship-%s.tar.gz" $rust) 0 "starship" "")
+      (list "micro" "micro-editor/micro" (printf "micro-*-%s.tar.gz" $micro) 1 "micro" "")
+      (list "fzf" "junegunn/fzf" (printf "fzf-*-%s_%s.tar.gz" $os $arch) 0 "fzf" "")
+      (list "fastfetch" "fastfetch-cli/fastfetch" (printf "fastfetch-%s.tar.gz" $fastfetch) 1 "usr/bin/fastfetch" "usr/share/zsh/site-functions/_fastfetch")
+      (list "gh" "cli/cli" (printf "gh_*_%s" $gh) 1 "bin/gh" "") -}}
+{{- range $t := $tools }}
+{{- $url := gitHubLatestReleaseAssetURL (index $t 1) (index $t 2) }}
+[".local/bin/{{ index $t 0 }}"]
     type = "archive-file"
     url = {{ $url | quote }}
-    stripComponents = 1
-    path = "lsd"
+    stripComponents = {{ index $t 3 }}
+    path = {{ index $t 4 | quote }}
     executable = true
-    refreshPeriod = {{ $refresh | quote }}
-["{{ $completions }}/_lsd"]
+    refreshPeriod = "168h"
+{{- with index $t 5 }}
+[".local/share/zsh/site-functions/_{{ index $t 0 }}"]
     type = "archive-file"
     url = {{ $url | quote }}
-    stripComponents = 1
-    path = "autocomplete/_lsd"
-    refreshPeriod = {{ $refresh | quote }}
-
-{{- $url = gitHubLatestReleaseAssetURL "sharkdp/bat" (printf "bat-*-%s.tar.gz" $triple) }}
-[".local/bin/bat"]
-    type = "archive-file"
-    url = {{ $url | quote }}
-    stripComponents = 1
-    path = "bat"
-    executable = true
-    refreshPeriod = {{ $refresh | quote }}
-["{{ $completions }}/_bat"]
-    type = "archive-file"
-    url = {{ $url | quote }}
-    stripComponents = 1
-    path = "autocomplete/bat.zsh"
-    refreshPeriod = {{ $refresh | quote }}
-
-{{- $url = gitHubLatestReleaseAssetURL "ajeetdsouza/zoxide" (printf "zoxide-*-%s.tar.gz" $triple) }}
-[".local/bin/zoxide"]
-    type = "archive-file"
-    url = {{ $url | quote }}
-    path = "zoxide"
-    executable = true
-    refreshPeriod = {{ $refresh | quote }}
-["{{ $completions }}/_zoxide"]
-    type = "archive-file"
-    url = {{ $url | quote }}
-    path = "completions/_zoxide"
-    refreshPeriod = {{ $refresh | quote }}
-
-[".local/bin/starship"]
-    type = "archive-file"
-    url = {{ gitHubLatestReleaseAssetURL "starship/starship" (printf "starship-%s.tar.gz" $triple) | quote }}
-    path = "starship"
-    executable = true
-    refreshPeriod = {{ $refresh | quote }}
-
-{{- $micro := get (dict
-      "darwin/arm64" "macos-arm64"
-      "darwin/amd64" "osx"
-      "linux/arm64" "linux-arm64"
-      "linux/amd64" "linux64-static") (printf "%s/%s" $os .chezmoi.arch) }}
-[".local/bin/micro"]
-    type = "archive-file"
-    url = {{ gitHubLatestReleaseAssetURL "micro-editor/micro" (printf "micro-*-%s.tar.gz" $micro) | quote }}
-    stripComponents = 1
-    path = "micro"
-    executable = true
-    refreshPeriod = {{ $refresh | quote }}
-
-[".local/bin/fzf"]
-    type = "archive-file"
-    url = {{ gitHubLatestReleaseAssetURL "junegunn/fzf" (printf "fzf-*-%s_%s.tar.gz" $os .chezmoi.arch) | quote }}
-    path = "fzf"
-    executable = true
-    refreshPeriod = {{ $refresh | quote }}
-
-{{- /* The Linux build needs glibc 2.34 or later. */ -}}
-{{- $fastfetch := eq $os "darwin" | ternary "macos-universal" (printf "linux-%s" (get (dict "amd64" "amd64" "arm64" "aarch64") .chezmoi.arch)) -}}
-{{- $url = gitHubLatestReleaseAssetURL "fastfetch-cli/fastfetch" (printf "fastfetch-%s.tar.gz" $fastfetch) }}
-[".local/bin/fastfetch"]
-    type = "archive-file"
-    url = {{ $url | quote }}
-    stripComponents = 1
-    path = "usr/bin/fastfetch"
-    executable = true
-    refreshPeriod = {{ $refresh | quote }}
-["{{ $completions }}/_fastfetch"]
-    type = "archive-file"
-    url = {{ $url | quote }}
-    stripComponents = 1
-    path = "usr/share/zsh/site-functions/_fastfetch"
-    refreshPeriod = {{ $refresh | quote }}
-
-{{- $gh := eq $os "darwin" | ternary (printf "macOS_%s.zip" .chezmoi.arch) (printf "linux_%s.tar.gz" .chezmoi.arch) }}
-[".local/bin/gh"]
-    type = "archive-file"
-    url = {{ gitHubLatestReleaseAssetURL "cli/cli" (printf "gh_*_%s" $gh) | quote }}
-    stripComponents = 1
-    path = "bin/gh"
-    executable = true
-    refreshPeriod = {{ $refresh | quote }}
+    stripComponents = {{ index $t 3 }}
+    path = {{ . | quote }}
+    refreshPeriod = "168h"
+{{- end }}
 {{ end -}}
+{{- end -}}
