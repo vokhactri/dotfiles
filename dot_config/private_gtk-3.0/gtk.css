@@ -1,0 +1,42 @@
+/*
+ * macOS Native (neutral) - DARK, for the adw-gtk3-dark theme (GTK3 apps).
+ * Dark only, like the GTK4 file: there is no light variant.
+ */
+@define-color accent_bg_color #007AFF;
+@define-color accent_fg_color #FFFFFF;
+@define-color accent_color #419CFF;
+
+@define-color window_bg_color #1E1E1E;
+@define-color window_fg_color #DDDDDD;
+@define-color view_bg_color #1E1E1E;
+@define-color view_fg_color #DDDDDD;
+
+@define-color headerbar_bg_color #282828;
+@define-color headerbar_fg_color #DEDEDE;
+@define-color headerbar_border_color #3D3D3D;
+@define-color headerbar_backdrop_color #282828;
+
+@define-color sidebar_bg_color #282828;
+@define-color sidebar_fg_color #FFFFFF;
+@define-color sidebar_backdrop_color #282828;
+@define-color sidebar_border_color #3D3D3D;
+
+@define-color card_bg_color #282828;
+@define-color card_fg_color #DDDDDD;
+@define-color popover_bg_color #282828;
+@define-color popover_fg_color #DDDDDD;
+@define-color dialog_bg_color #282828;
+@define-color dialog_fg_color #DDDDDD;
+
+@define-color destructive_bg_color #FF4245;
+@define-color destructive_fg_color #FFFFFF;
+@define-color destructive_color #FF4A4C;
+@define-color error_bg_color #FF4245;
+@define-color error_fg_color #FFFFFF;
+@define-color error_color #FF4A4C;
+@define-color warning_bg_color #FF9230;
+@define-color warning_fg_color #FFFFFF;
+@define-color warning_color #FF9230;
+@define-color success_bg_color #30D158;
+@define-color success_fg_color #FFFFFF;
+@define-color success_color #30D158;
