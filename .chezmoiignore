@@ -14,4 +14,9 @@ README.md
 {{ if or (ne .chezmoi.os "linux") (eq .profile "headless") }}
 # Helium reads this file only on Linux.
 .config/helium-browser-flags.conf
+# GTK and Flatpak theming for the GNOME desktop.
+.config/gtk-3.0
+.config/gtk-4.0
+.local/share/flatpak
+.var
 {{ end }}

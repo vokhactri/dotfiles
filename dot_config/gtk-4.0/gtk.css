@@ -1,0 +1,287 @@
+/*
+ * macOS Native (neutral) palette for libadwaita / GTK4, dark only.
+ * The values apply whatever the system color scheme is.
+ * Restart apps after editing (Nautilus: `nautilus -q`).
+ *
+ * NOTE: this file is loaded at USER priority, which beats every theme and
+ * app rule regardless of selector specificity. Keep selectors narrow and
+ * exclude .flat / .suggested-action / .destructive-action / .opaque buttons.
+ */
+
+/* ---------- PALETTE ---------- */
+:root {
+  --accent-bg-color: #007AFF;
+  --accent-fg-color: #FFFFFF;
+  --accent-color: #419CFF;
+
+  --window-bg-color: #1E1E1E;
+  --window-fg-color: #DDDDDD;
+  --view-bg-color: #1E1E1E;
+  --view-fg-color: #DDDDDD;
+
+  --headerbar-bg-color: #282828;
+  --headerbar-fg-color: #DEDEDE;
+  --headerbar-backdrop-color: #282828;
+  --headerbar-shade-color: #3D3D3D;
+
+  --sidebar-bg-color: #282828;
+  --sidebar-fg-color: #FFFFFF;
+  --sidebar-backdrop-color: #282828;
+  --sidebar-border-color: #3D3D3D;
+  --secondary-sidebar-bg-color: #282828;
+  --secondary-sidebar-fg-color: #FFFFFF;
+  --secondary-sidebar-backdrop-color: #282828;
+  --secondary-sidebar-border-color: #3D3D3D;
+
+  --card-bg-color: #282828;
+  --card-fg-color: #DDDDDD;
+  --popover-bg-color: #282828;
+  --popover-fg-color: #DDDDDD;
+  --dialog-bg-color: #282828;
+  --dialog-fg-color: #DDDDDD;
+  --thumbnail-bg-color: #282828;
+  --thumbnail-fg-color: #DDDDDD;
+
+  --border-color: #343434;
+
+  --destructive-bg-color: #FF4245;
+  --destructive-fg-color: #FFFFFF;
+  --destructive-color: #FF4A4C;
+  --error-bg-color: #FF4245;
+  --error-fg-color: #FFFFFF;
+  --error-color: #FF4A4C;
+  --warning-bg-color: #FF9230;
+  --warning-fg-color: #FFFFFF;
+  --warning-color: #FF9230;
+  --success-bg-color: #30D158;
+  --success-fg-color: #FFFFFF;
+  --success-color: #30D158;
+
+  --x-toolbar-control: #5D5D5D;
+  --x-toolbar-control-fg: #E6E6E6;
+  --x-toolbar-control-hover: #6D6D6D;
+  --x-flat-hover: #5D5D5D;   /* toolbarControl */
+  --x-flat-active: #6D6D6D;  /* toolbarControlHover */
+  --x-secondary: #5D5D5D;
+  --x-secondary-fg: #E6E6E6;
+  --x-input: #565656;
+  --x-focus: #1C638E;
+  --x-placeholder: #9A9A9A;
+  --x-text-muted: #9A9A9A;
+  --x-icon-muted: #9A9A9A;
+  --x-muted-fg: #9E9E9E;
+  --x-secondary-label: #E1E1E1;
+  --x-sidebar-muted-fg: #E1E1E1;
+  --x-sidebar-control: #5D5D5D;
+  --x-sidebar-row-hover: #3D3D3D;
+  --x-sidebar-row-selected: #464646;
+  --x-accent-surface-fg: #FFFFFF;
+  --x-error-surface: #352222;
+  --x-error-fg: #FF4A4C;
+  --x-warning-surface: #352A20;
+  --x-warning-fg: #FF9230;
+  --x-update-surface: #1A2C39;
+  --x-update-fg: #419CFF;
+  --x-message-surface: #282828;
+  --x-message-fg: #DEDEDE;
+  --x-message-action: #007AFF;
+  --x-message-action-fg: #FFFFFF;
+  --x-message-action-hover: #1987FF;
+}
+
+/* ================================================================
+ * Sidebar
+ * ================================================================ */
+
+/* Rows: solid gray instead of alpha (sidebarRowHover / sidebarRowSelected) */
+.navigation-sidebar > row:hover {
+  background-color: var(--x-sidebar-row-hover);
+}
+.navigation-sidebar > row:selected,
+.navigation-sidebar > row:selected:hover {
+  background-color: var(--x-sidebar-row-selected);
+  color: var(--x-accent-surface-fg);
+}
+
+/* ================================================================
+ * Focus ring (focus) - libadwaita default is accent at 50% alpha
+ * ================================================================ */
+*:focus:focus-visible,
+entry:focus-within,
+spinbutton:focus-within {
+  outline-color: var(--x-focus);
+}
+
+/* ================================================================
+ * Entries (input, placeholder, toolbarControl, sidebarControlSurface)
+ * ================================================================ */
+entry:not(.flat),
+spinbutton:not(.flat) {
+  box-shadow: inset 0 0 0 1px var(--x-input);
+}
+
+headerbar entry:not(.flat) {
+  background-color: var(--x-toolbar-control);
+  color: var(--x-toolbar-control-fg);
+}
+
+.sidebar-pane entry:not(.flat) {
+  background-color: var(--x-sidebar-control);
+}
+
+entry.error:not(.flat) {
+  background-color: var(--x-error-surface);
+  color: var(--x-error-fg);
+}
+entry.warning:not(.flat) {
+  background-color: var(--x-warning-surface);
+  color: var(--x-warning-fg);
+}
+
+text > placeholder {
+  color: var(--x-placeholder);
+  opacity: 1;
+}
+
+/* ================================================================
+ * Muted text and icons
+ * (textMuted, iconMuted, mutedForeground, secondaryLabel,
+ *  sidebarMutedForeground)
+ * ================================================================ */
+.dim-label,
+.dimmed {
+  color: var(--x-text-muted);
+  opacity: 1;
+}
+image.dim-label,
+image.dimmed {
+  color: var(--x-icon-muted);
+}
+row label.subtitle {
+  color: var(--x-muted-fg);
+  opacity: 1;
+}
+headerbar .subtitle,
+windowtitle .subtitle {
+  color: var(--x-secondary-label);
+  opacity: 1;
+}
+.sidebar-pane .dim-label,
+.sidebar-pane .dimmed,
+.sidebar-pane .subtitle {
+  color: var(--x-sidebar-muted-fg);
+  opacity: 1;
+}
+
+/* ================================================================
+ * Regular text buttons (secondary / secondaryForeground)
+ * ================================================================ */
+button.text-button:not(.flat):not(.suggested-action):not(.destructive-action):not(.opaque):not(.osd) {
+  background-color: var(--x-secondary);
+  color: var(--x-secondary-fg);
+  box-shadow: inset 0 0 0 1px var(--border-color);
+}
+button.text-button:not(.flat):not(.suggested-action):not(.destructive-action):not(.opaque):not(.osd):hover {
+  background-color: var(--x-toolbar-control-hover);
+}
+button.text-button:not(.flat):not(.suggested-action):not(.destructive-action):not(.opaque):not(.osd):active,
+button.text-button:not(.flat):not(.suggested-action):not(.destructive-action):not(.opaque):not(.osd):checked {
+  background-color: var(--x-toolbar-control-hover);
+}
+
+/* Text buttons in the header bar (toolbarControl) */
+headerbar button.text-button:not(.flat):not(.suggested-action):not(.destructive-action):not(.opaque):not(.osd) {
+  background-color: var(--x-toolbar-control);
+  color: var(--x-toolbar-control-fg);
+}
+headerbar button.text-button:not(.flat):not(.suggested-action):not(.destructive-action):not(.opaque):not(.osd):hover,
+headerbar button.text-button:not(.flat):not(.suggested-action):not(.destructive-action):not(.opaque):not(.osd):active,
+headerbar button.text-button:not(.flat):not(.suggested-action):not(.destructive-action):not(.opaque):not(.osd):checked {
+  background-color: var(--x-toolbar-control-hover);
+}
+
+/* Text buttons in sidebars (sidebarControlSurface) */
+.sidebar-pane button.text-button:not(.flat):not(.suggested-action):not(.destructive-action):not(.opaque):not(.osd) {
+  background-color: var(--x-sidebar-control);
+}
+
+/* ================================================================
+ * Flat icon buttons in the header bar
+ * (hover: toolbarControl, active: toolbarControlHover)
+ * ================================================================ */
+headerbar button.image-button:not(.raised):not(.suggested-action):not(.destructive-action):not(.opaque):hover,
+headerbar button.image-text-button:not(.raised):not(.suggested-action):not(.destructive-action):not(.opaque):hover,
+headerbar menubutton.image-button:not(.raised):not(.suggested-action):not(.destructive-action):not(.opaque) > button:hover,
+headerbar splitbutton:not(.raised):not(.suggested-action):not(.destructive-action):not(.opaque) > button:hover,
+headerbar splitbutton:not(.raised):not(.suggested-action):not(.destructive-action):not(.opaque) > menubutton > button:hover {
+  background-color: var(--x-flat-hover);
+  color: var(--x-toolbar-control-fg);
+}
+headerbar button.image-button:not(.raised):not(.suggested-action):not(.destructive-action):not(.opaque):active,
+headerbar button.image-button:not(.raised):not(.suggested-action):not(.destructive-action):not(.opaque):checked,
+headerbar button.image-text-button:not(.raised):not(.suggested-action):not(.destructive-action):not(.opaque):active,
+headerbar button.image-text-button:not(.raised):not(.suggested-action):not(.destructive-action):not(.opaque):checked,
+headerbar menubutton.image-button:not(.raised):not(.suggested-action):not(.destructive-action):not(.opaque) > button:active,
+headerbar menubutton.image-button:not(.raised):not(.suggested-action):not(.destructive-action):not(.opaque) > button:checked,
+headerbar splitbutton:not(.raised):not(.suggested-action):not(.destructive-action):not(.opaque) > button:active,
+headerbar splitbutton:not(.raised):not(.suggested-action):not(.destructive-action):not(.opaque) > menubutton > button:active,
+headerbar splitbutton:not(.raised):not(.suggested-action):not(.destructive-action):not(.opaque) > menubutton > button:checked {
+  background-color: var(--x-flat-active);
+  color: var(--x-toolbar-control-fg);
+}
+
+/* Window controls draw their circle on the inner image: keep the button clear */
+headerbar windowcontrols > button.image-button:not(.raised):not(.suggested-action):not(.destructive-action):not(.opaque):hover,
+headerbar windowcontrols > button.image-button:not(.raised):not(.suggested-action):not(.destructive-action):not(.opaque):active {
+  background-color: transparent;
+  color: inherit;
+}
+
+/* ================================================================
+ * Nautilus path bar (toolbarControl)
+ * ================================================================ */
+.nautilus-pathbar {
+  background-color: var(--x-toolbar-control);
+  color: var(--x-toolbar-control-fg);
+}
+headerbar .nautilus-pathbar button.nautilus-path-button {
+  background-color: transparent;
+  box-shadow: none;
+}
+headerbar .nautilus-pathbar button.nautilus-path-button:not(.current-dir):hover {
+  background-color: var(--x-toolbar-control-hover);
+}
+
+/* ================================================================
+ * Toasts (messageSurface / messageForeground / messageAction)
+ * ================================================================ */
+toast {
+  background-color: var(--x-message-surface);
+  color: var(--x-message-fg);
+  box-shadow: 0 0 0 1px var(--border-color), 0 2px 6px 2px RGB(0 0 0 / 15%);
+}
+toast button.text-button:not(.flat):not(.suggested-action):not(.destructive-action):not(.opaque):not(.osd) {
+  background-color: var(--x-message-action);
+  color: var(--x-message-action-fg);
+  box-shadow: none;
+}
+toast button.text-button:not(.flat):not(.suggested-action):not(.destructive-action):not(.opaque):not(.osd):hover,
+toast button.text-button:not(.flat):not(.suggested-action):not(.destructive-action):not(.opaque):not(.osd):active {
+  background-color: var(--x-message-action-hover);
+}
+
+/* ================================================================
+ * Banners (updateSurface; errorSurface / warningSurface variants)
+ * ================================================================ */
+banner > revealer > widget {
+  background-color: var(--x-update-surface);
+  color: var(--x-update-fg);
+}
+banner.error > revealer > widget {
+  background-color: var(--x-error-surface);
+  color: var(--x-error-fg);
+}
+banner.warning > revealer > widget {
+  background-color: var(--x-warning-surface);
+  color: var(--x-warning-fg);
+}

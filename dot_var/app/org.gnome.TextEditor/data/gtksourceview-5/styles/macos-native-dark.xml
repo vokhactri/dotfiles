@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- macOS Native (neutral) palette: code* and searchMatch* tokens, dark variant -->
+<style-scheme id="macos-native-dark" name="macOS Native Dark" version="1.0" parent-scheme="Adwaita-dark">
+  <metadata>
+    <property name="variant">dark</property>
+  </metadata>
+  <style name="text" foreground="#FFFFFF" background="#282828"/>
+  <style name="search-match" foreground="#DDDDDD" background="#565617"/>
+  <style name="search-match-selected" foreground="#000000" background="#FFFF00"/>
+</style-scheme>
